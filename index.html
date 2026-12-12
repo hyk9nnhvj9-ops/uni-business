@@ -1,0 +1,139 @@
+
+<header class="topbar">
+  <div class="brand">
+    <h1>U N I</h1>
+    <p>BUSINESS MANAGEMENT</p>
+  </div>
+
+  <nav>
+    <button class="tab active" data-page="dashboard">Хянах самбар</button>
+    <button class="tab" data-page="customers">Харилцагчид</button>
+    <button class="tab" data-page="orders">Захиалга</button>
+    <button class="tab" data-page="shopping">Худалдан авалт</button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="page active" id="dashboard">
+    <h2>Хянах самбар</h2>
+
+    <div class="card">
+      <h3>Нийт захиалга</h3>
+      <p id="activeCount">0</p>
+    </div>
+
+    <div class="quick-actions">
+      <button data-go="customers">Харилцагчийн хариу</button>
+      <button data-go="orders">Захиалга нэмэх</button>
+      <button data-go="shopping">Худалдан авах жагсаалт</button>
+    </div>
+  </section>
+
+  <section class="page" id="customers">
+    <h2>Харилцагчийн үйлчилгээ</h2>
+
+    <label>Харилцагчийн мессеж</label>
+    <textarea id="customerMessage" placeholder="Мессежийг энд оруулна уу..."></textarea>
+
+    <label>Хариуны төрөл</label>
+    <select id="replyType">
+      <option value="greeting">Мэндчилгээ</option>
+      <option value="availability">Барааны үлдэгдэл</option>
+      <option value="size">Размер, өнгө</option>
+      <option value="price">Үнэ</option>
+      <option value="order">Захиалга</option>
+      <option value="payment">Төлбөр</option>
+      <option value="shipping">Хүргэлт</option>
+      <option value="delay">Саатал</option>
+      <option value="thanks">Талархал</option>
+    </select>
+
+    <button id="generateReply">Хариу үүсгэх</button>
+
+    <label>Бэлэн хариу</label>
+    <textarea id="suggestedReply" placeholder="Хариу энд гарна..."></textarea>
+
+    <p id="replyStatus"></p>
+
+    <button id="copyReply">Хуулах</button>
+    <button id="clearReply">Арилгах</button>
+    <button id="markReplied">Хариу илгээсэн</button>
+  </section>
+
+  <section class="page" id="orders">
+    <h2>Захиалгын бүртгэл</h2>
+
+    <label>Харилцагчийн нэр</label>
+    <input id="customerName" type="text" placeholder="Нэр">
+
+    <label>Нэмэлт мэдээлэл</label>
+    <input id="customerReference" type="text" placeholder="Утас эсвэл бусад мэдээлэл">
+
+    <label>Бараа (нэг мөрөнд нэг бараа)</label>
+    <textarea id="orderItems" placeholder="Бараа, Хэмжээ, Өнгө, Тоо ширхэг"></textarea>
+
+    <label>Тэмдэглэл</label>
+    <textarea id="orderNotes" placeholder="Нэмэлт тэмдэглэл"></textarea>
+
+    <button id="addOrder">Захиалга нэмэх</button>
+
+    <p id="orderMessage"></p>
+
+    <h3>Захиалга хайх</h3>
+    <input id="searchOrders" type="text" placeholder="Харилцагчийн нэрээр хайх">
+
+    <div id="orderList"></div>
+  </section>
+
+  <section class="page" id="shopping">
+    <h2>Худалдан авах жагсаалт</h2>
+
+    <div class="card">
+      <h3>HAT</h3>
+      <textarea id="memoHat" placeholder="Тэмдэглэл..."></textarea>
+    </div>
+
+    <div class="card">
+      <h3>SHIRT</h3>
+      <textarea id="memoShirt" placeholder="Тэмдэглэл..."></textarea>
+    </div>
+
+    <div class="card">
+      <h3>BELT</h3>
+      <textarea id="memoBelt" placeholder="Тэмдэглэл..."></textarea>
+    </div>
+
+    <div class="card">
+      <h3>GLOVES</h3>
+      <textarea id="memoGloves" placeholder="Тэмдэглэл..."></textarea>
+    </div>
+
+    <div class="card">
+      <h3>PANTS</h3>
+      <textarea id="memoPants" placeholder="Тэмдэглэл..."></textarea>
+    </div>
+
+    <div class="card">
+      <h3>SOCKS</h3>
+      <textarea id="memoSocks" placeholder="Тэмдэглэл..."></textarea>
+    </div>
+
+    <div class="card">
+      <h3>SHOES</h3>
+      <textarea id="memoShoes" placeholder="Тэмдэглэл..."></textarea>
+    </div>
+
+    <div class="card">
+      <h3>BAG</h3>
+      <textarea id="memoBag" placeholder="Тэмдэглэл..."></textarea>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="./script.js"></script>
+<link rel="stylesheet" href="./style.css">
