@@ -1,0 +1,298 @@
+
+/* =====================================
+   UNI — ELEGANT BUSINESS DESIGN
+   ===================================== */
+
+:root {
+  --background: #F7F4EF;
+  --sidebar: #EDE5DA;
+  --white: #FFFFFF;
+  --brown: #59483D;
+  --taupe: #A68B72;
+  --text: #40362F;
+  --muted: #918477;
+  --border: #E5DDD3;
+}
+
+/* GENERAL */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+/* SIDEBAR */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 245px;
+  background: var(--sidebar);
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 45px;
+  z-index: 100;
+}
+
+.brand {
+  padding: 0 12px;
+}
+
+.brand h1 {
+  font-size: 32px;
+  letter-spacing: 8px;
+  color: var(--brown);
+  margin: 0 0 8px;
+}
+
+.brand p {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* NAVIGATION */
+
+.topbar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tab {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  padding: 15px 14px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tab:hover {
+  background: rgba(255,255,255,0.55);
+}
+
+.tab.active {
+  background: var(--brown);
+  color: white;
+  font-weight: bold;
+}
+
+/* MAIN CONTENT */
+
+.container {
+  margin-left: 245px;
+  padding: 45px;
+  min-height: 100vh;
+  max-width: 1500px;
+}
+
+/* PAGE SEPARATION */
+
+.page {
+  display: none !important;
+  animation: fadeIn 0.25s ease;
+}
+
+.page.active {
+  display: block !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HEADINGS */
+
+h2 {
+  font-size: 27px;
+  color: var(--brown);
+  margin-top: 0;
+  margin-bottom: 28px;
+}
+
+h3 {
+  color: var(--brown);
+  font-size: 17px;
+}
+
+/* CARDS */
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(70, 50, 30, 0.035);
+}
+
+.card p {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--taupe);
+}
+
+/* QUICK ACTIONS */
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+/* INPUTS */
+
+label {
+  display: block;
+  margin: 20px 0 8px;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--brown);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--taupe);
+  box-shadow: 0 0 0 3px rgba(166,139,114,0.12);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* BUTTONS */
+
+button {
+  font-family: inherit;
+}
+
+.page button,
+.quick-actions button {
+  background: var(--brown);
+  color: white;
+  border: none;
+  padding: 12px 19px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin: 4px 4px 4px 0;
+}
+
+.page button:hover,
+.quick-actions button:hover {
+  background: var(--taupe);
+}
+
+/* ORDER LIST */
+
+#orderList {
+  margin-top: 20px;
+}
+
+#orderList .card {
+  margin-bottom: 15px;
+}
+
+/* SHOPPING SECTION */
+
+#shopping .card {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(50% - 14px);
+  margin-right: 10px;
+}
+
+/* STATUS MESSAGES */
+
+#replyStatus,
+#orderMessage {
+  color: var(--taupe);
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+  .topbar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .brand h1 {
+    font-size: 26px;
+  }
+
+  .topbar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tab {
+    font-size: 12px;
+    padding: 11px 10px;
+  }
+
+  .container {
+    margin-left: 0;
+    padding: 22px 16px;
+  }
+
+  #shopping .card {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .quick-actions {
+    flex-direction: column;
+  }
+
+  .quick-actions button {
+    width: 100%;
+  }
+}
